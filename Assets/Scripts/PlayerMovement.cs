@@ -373,8 +373,8 @@ public class PlayerMovement : MonoBehaviour
         // Wall jump
         if (Input.GetButtonDown("Jump"))
         {
-            velocity = wallNormal * wallJumpForce +
-                       Vector3.up * wallJumpHeight;
+            velocity += wallNormal * wallJumpForce;
+            velocity.y = wallJumpHeight;
 
             EndWallRun();
         }
